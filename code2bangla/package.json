@@ -1,0 +1,39 @@
+{
+  "name": "code2bangla",
+  "displayName": "Code2Bangla – AI Code Explainer",
+  "description": "যেকোনো code select করো → বাংলায় ব্যাখ্যা পাও! Powered by AI.",
+  "version": "1.0.0",
+  "publisher": "sheikh-noor-abdullah",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Education"],
+  "keywords": ["bangla", "code", "explainer", "AI", "bengali", "শেখো"],
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "code2bangla.explain",
+        "title": "🔵 Code2Bangla: বাংলায় ব্যাখ্যা করো"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "code2bangla.explain",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
